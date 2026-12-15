@@ -16,25 +16,25 @@ app.get('/check',(req,res) => {
 app.post('/api/book',async (req,res) => {
     const {userID , eventID} =req.body;
     const pgclient= await db.pool.connect();
-    const cacheKey = 'seat:${eventID}:${userID}'
-    console.log("Looking for cache key:", cacheKey)
+    const cacheKey = `seat:${eventID}:${userID}`
+
 
     //Redis Check
-    try {
-        const cacheSeat = await db.redisClient.hGetAll(cacheKey)
-        if(cacheSeat && Object.keys(cacheSeat).length > 0) {
-            const seat = cacheSeat;
-            console.log("CACHE HIT!")
-            return res.json({
-                message: "Ticket is in cart! (Through Redis)",
-                seat: cacheSeat,
-                instructions:`You have ${10} minutes to complete payment`
-            });
-        }
-    }
-    catch (e) {
-        console.log("Unexpected Redis Error",e)
-    }
+    // try {
+    //     const cacheSeat = await db.redisClient.hGetAll(cacheKey)
+    //     if(cacheSeat && Object.keys(cacheSeat).length > 0) {
+    //         const seat = cacheSeat;
+    //         console.log("CACHE HIT!")
+    //         return res.json({
+    //             message: "Ticket is in cart! (Through Redis)",
+    //             seat: cacheSeat,
+    //             instructions:`You have ${10} minutes to complete payment`
+    //         });
+    //     }
+    // }
+    // catch (e) {
+    //     console.log("Unexpected Redis Error",e)
+    // }
     try {
         await pgclient.query('BEGIN');
         const findQuery=` 
@@ -71,9 +71,8 @@ app.post('/api/book',async (req,res) => {
         
         await pgclient.query('COMMIT');
 
-        console.log("Looking for cache key:", cacheKey)
-        await db.redisClient.hSet(cacheKey, {...finalSeat,expire_time : finalSeat.expire_time.toISOString()})
-        await db.redisClient.expire(cacheKey, 600);
+        // await db.redisClient.hSet(cacheKey, {...finalSeat,expire_time : finalSeat.expire_time.toISOString()})
+        // await db.redisClient.expire(cacheKey, 600);
 
         res.json({
             message: "Ticket is in cart!",
@@ -100,13 +99,13 @@ app.post('/api/book',async (req,res) => {
 
 const PORT = process.env.API_PORT || 3000;
 
-process.on('SIGINT', async () => {
-    console.log("Stopping server...");
+// process.on('SIGINT', async () => {
+//     console.log("Stopping server...");
 
-    await redisClient.quit(); 
+//     await redisClient.quit(); 
     
-    process.exit(0);
-});
+//     process.exit(0);
+// });
 
 setInterval(async () => {
     try {

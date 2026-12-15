@@ -2,11 +2,12 @@ import 'dotenv/config';
 import pg from 'pg';
 import {createClient} from 'redis';
 
-const redisClient = createClient();
 
-redisClient.on('error', err => console.log("Redis error",error));
+// const redisClient = createClient();
 
-await redisClient.connect();
+// redisClient.on('error', err => console.log("Redis error",err));
+
+// await redisClient.connect();
 
 const {Pool} = pg;
 
@@ -38,5 +39,5 @@ CheckConnection();
 
 export default { 
     pool,
-    redisClient,
+    // redisClient,
  };

@@ -1,6 +1,9 @@
 config:
   target: "http://localhost:3000"
   phases:
+    - duration: 5
+      arrivalRate: 10
+      name: "Warm-up"
     - duration: 10
       arrivalRate: 80
       name: "Safe Baseline"
@@ -16,5 +19,5 @@ scenarios:
       - post:
           url: "/api/book"
           json:
-            userId: 99
-            eventId: 1
+            userID: "{{ $randomNumber(1, 10000) }}"
+            eventID: 1

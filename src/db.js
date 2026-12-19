@@ -3,11 +3,14 @@ import pg from 'pg';
 import {createClient} from 'redis';
 
 
-// const redisClient = createClient();
+const redisClient = createClient({
+  url: process.env.REDIS_URL || 'redis://localhost:6379',
+});
 
-// redisClient.on('error', err => console.log("Redis error",err));
+redisClient.on('error', err => console.log("Redis error",err));
 
-// await redisClient.connect();
+await redisClient.connect();
+console.log("Redis Connected");
 
 const {Pool} = pg;
 
@@ -39,5 +42,5 @@ CheckConnection();
 
 export default { 
     pool,
-    // redisClient,
+    redisClient,
  };

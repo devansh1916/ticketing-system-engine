@@ -30,13 +30,16 @@ CREATE TABLE seats (
 
 CREATE INDEX idx_seats_status ON seats(event_id,status);
 
-INSERT INTO events(name , total_seats,date)
-VALUES ('Concert-Tour',100,NOW()+ INTERVAL '1 month');
+
 
 INSERT INTO users (email)
 SELECT 'user' || i || '@example.com'
-FROM generate_series(1, 10000) AS i;
+FROM generate_series(1, 50000) AS i;
 
+INSERT INTO events(name, total_seats, date)
+VALUES ('Concert-Tour', 50000, NOW() + INTERVAL '1 month');
 
 INSERT INTO seats (event_id, row_letter, seat_number)
-SELECT 1, CHR(65+((i/10)%26)), (i%10) +1 FROM generate_Series(0,9999) AS i;
+SELECT 1, CHR(65 + ((i / 10) % 26)), (i % 10) + 1
+FROM generate_series(0, 49999) AS i;
+

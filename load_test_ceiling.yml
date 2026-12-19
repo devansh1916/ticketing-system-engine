@@ -1,0 +1,22 @@
+config:
+  target: "http://api:3000"
+  phases:
+    - duration: 5
+      arrivalRate: 50
+      name: "Warm-up"
+    - duration: 10
+      arrivalRate: 200
+      name: "Post-Postgres Baseline"
+    - duration: 60
+      arrivalRate: 200
+      rampTo: 1200
+      name: "Redis Phase Ceiling Search"
+
+scenarios:
+  - name: "Ticket Buyers"
+    flow:
+      - post:
+          url: "/api/book"
+          json:
+            userID: "{{ $randomNumber(1, 10000) }}"
+            eventID: 1

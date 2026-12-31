@@ -1,0 +1,1323 @@
+{
+  "aggregate": {
+    "period": 1798648700000,
+    "counters": {
+      "vusers.created_by_name.Ticket Buyers": 44250,
+      "vusers.created": 44250,
+      "http.requests": 44250,
+      "http.codes.200": 44250,
+      "http.responses": 44250,
+      "http.downloaded_bytes": 7526925,
+      "plugins.metrics-by-endpoint./api/book.codes.200": 44250,
+      "vusers.failed": 0,
+      "vusers.completed": 44250
+    },
+    "rates": {
+      "http.request_rate": 542
+    },
+    "firstCounterAt": 1798648625273,
+    "firstHistogramAt": 1798648625694,
+    "lastCounterAt": 1798648705661,
+    "lastHistogramAt": 1798648705661,
+    "firstMetricAt": 1798648625273,
+    "lastMetricAt": 1798648705661,
+    "summaries": {
+      "http.response_time": {
+        "min": 0,
+        "max": 385,
+        "count": 44250,
+        "mean": 26.8,
+        "p50": 19.1,
+        "median": 19.1,
+        "p75": 40,
+        "p90": 63.4,
+        "p95": 82.3,
+        "p99": 115.6,
+        "p999": 190.6
+      },
+      "http.response_time.2xx": {
+        "min": 0,
+        "max": 385,
+        "count": 44250,
+        "mean": 26.8,
+        "p50": 19.1,
+        "median": 19.1,
+        "p75": 40,
+        "p90": 63.4,
+        "p95": 82.3,
+        "p99": 115.6,
+        "p999": 190.6
+      },
+      "plugins.metrics-by-endpoint.response_time./api/book": {
+        "min": 0,
+        "max": 385,
+        "count": 44250,
+        "mean": 26.8,
+        "p50": 19.1,
+        "median": 19.1,
+        "p75": 40,
+        "p90": 63.4,
+        "p95": 82.3,
+        "p99": 115.6,
+        "p999": 190.6
+      },
+      "vusers.session_length": {
+        "min": 2.9,
+        "max": 490.3,
+        "count": 44250,
+        "mean": 71.1,
+        "p50": 59.7,
+        "median": 59.7,
+        "p75": 111.1,
+        "p90": 159.2,
+        "p95": 194.4,
+        "p99": 273.2,
+        "p999": 376.2
+      }
+    },
+    "histograms": {
+      "http.response_time": {
+        "min": 0,
+        "max": 385,
+        "count": 44250,
+        "mean": 26.8,
+        "p50": 19.1,
+        "median": 19.1,
+        "p75": 40,
+        "p90": 63.4,
+        "p95": 82.3,
+        "p99": 115.6,
+        "p999": 190.6
+      },
+      "http.response_time.2xx": {
+        "min": 0,
+        "max": 385,
+        "count": 44250,
+        "mean": 26.8,
+        "p50": 19.1,
+        "median": 19.1,
+        "p75": 40,
+        "p90": 63.4,
+        "p95": 82.3,
+        "p99": 115.6,
+        "p999": 190.6
+      },
+      "plugins.metrics-by-endpoint.response_time./api/book": {
+        "min": 0,
+        "max": 385,
+        "count": 44250,
+        "mean": 26.8,
+        "p50": 19.1,
+        "median": 19.1,
+        "p75": 40,
+        "p90": 63.4,
+        "p95": 82.3,
+        "p99": 115.6,
+        "p999": 190.6
+      },
+      "vusers.session_length": {
+        "min": 2.9,
+        "max": 490.3,
+        "count": 44250,
+        "mean": 71.1,
+        "p50": 59.7,
+        "median": 59.7,
+        "p75": 111.1,
+        "p90": 159.2,
+        "p95": 194.4,
+        "p99": 273.2,
+        "p999": 376.2
+      }
+    }
+  },
+  "intermediate": [
+    {
+      "period": "1798648620000",
+      "counters": {
+        "vusers.created_by_name.Ticket Buyers": 231,
+        "vusers.created": 231,
+        "http.requests": 231,
+        "http.codes.200": 231,
+        "http.responses": 231,
+        "http.downloaded_bytes": 39293,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 231,
+        "vusers.failed": 0,
+        "vusers.completed": 231
+      },
+      "rates": {
+        "http.request_rate": 50
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648625273,
+      "firstHistogramAt": 1798648625694,
+      "lastCounterAt": 1798648629974,
+      "lastHistogramAt": 1798648629974,
+      "firstMetricAt": 1798648625273,
+      "lastMetricAt": 1798648629974,
+      "summaries": {
+        "http.response_time": {
+          "min": 2,
+          "max": 385,
+          "count": 231,
+          "mean": 20.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 19.1,
+          "p95": 144,
+          "p99": 284.3,
+          "p999": 320.6
+        },
+        "http.response_time.2xx": {
+          "min": 2,
+          "max": 385,
+          "count": 231,
+          "mean": 20.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 19.1,
+          "p95": 144,
+          "p99": 284.3,
+          "p999": 320.6
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 2,
+          "max": 385,
+          "count": 231,
+          "mean": 20.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 19.1,
+          "p95": 144,
+          "p99": 284.3,
+          "p999": 320.6
+        },
+        "vusers.session_length": {
+          "min": 3.9,
+          "max": 429.8,
+          "count": 231,
+          "mean": 27.1,
+          "p50": 5.3,
+          "median": 5.3,
+          "p75": 9.3,
+          "p90": 27.9,
+          "p95": 223.7,
+          "p99": 333.7,
+          "p999": 383.8
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 2,
+          "max": 385,
+          "count": 231,
+          "mean": 20.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 19.1,
+          "p95": 144,
+          "p99": 284.3,
+          "p999": 320.6
+        },
+        "http.response_time.2xx": {
+          "min": 2,
+          "max": 385,
+          "count": 231,
+          "mean": 20.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 19.1,
+          "p95": 144,
+          "p99": 284.3,
+          "p999": 320.6
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 2,
+          "max": 385,
+          "count": 231,
+          "mean": 20.5,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 19.1,
+          "p95": 144,
+          "p99": 284.3,
+          "p999": 320.6
+        },
+        "vusers.session_length": {
+          "min": 3.9,
+          "max": 429.8,
+          "count": 231,
+          "mean": 27.1,
+          "p50": 5.3,
+          "median": 5.3,
+          "p75": 9.3,
+          "p90": 27.9,
+          "p95": 223.7,
+          "p99": 333.7,
+          "p999": 383.8
+        }
+      }
+    },
+    {
+      "period": "1798648630000",
+      "counters": {
+        "vusers.created_by_name.Ticket Buyers": 1956,
+        "vusers.created": 1956,
+        "http.requests": 1956,
+        "http.codes.200": 1952,
+        "http.responses": 1952,
+        "http.downloaded_bytes": 332035,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 1952,
+        "vusers.failed": 0,
+        "vusers.completed": 1952
+      },
+      "rates": {
+        "http.request_rate": 196
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648630011,
+      "firstHistogramAt": 1798648630017,
+      "lastCounterAt": 1798648639997,
+      "lastHistogramAt": 1798648639986,
+      "firstMetricAt": 1798648630011,
+      "lastMetricAt": 1798648639997,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 67,
+          "count": 1952,
+          "mean": 5.4,
+          "p50": 4,
+          "median": 4,
+          "p75": 6,
+          "p90": 10.1,
+          "p95": 15,
+          "p99": 25.8,
+          "p999": 57.4
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 67,
+          "count": 1952,
+          "mean": 5.4,
+          "p50": 4,
+          "median": 4,
+          "p75": 6,
+          "p90": 10.1,
+          "p95": 15,
+          "p99": 25.8,
+          "p999": 57.4
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 67,
+          "count": 1952,
+          "mean": 5.4,
+          "p50": 4,
+          "median": 4,
+          "p75": 6,
+          "p90": 10.1,
+          "p95": 15,
+          "p99": 25.8,
+          "p999": 57.4
+        },
+        "vusers.session_length": {
+          "min": 4.2,
+          "max": 94.3,
+          "count": 1952,
+          "mean": 10.8,
+          "p50": 8.1,
+          "median": 8.1,
+          "p75": 11.6,
+          "p90": 17.6,
+          "p95": 24.8,
+          "p99": 46.1,
+          "p999": 87.4
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 67,
+          "count": 1952,
+          "mean": 5.4,
+          "p50": 4,
+          "median": 4,
+          "p75": 6,
+          "p90": 10.1,
+          "p95": 15,
+          "p99": 25.8,
+          "p999": 57.4
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 67,
+          "count": 1952,
+          "mean": 5.4,
+          "p50": 4,
+          "median": 4,
+          "p75": 6,
+          "p90": 10.1,
+          "p95": 15,
+          "p99": 25.8,
+          "p999": 57.4
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 67,
+          "count": 1952,
+          "mean": 5.4,
+          "p50": 4,
+          "median": 4,
+          "p75": 6,
+          "p90": 10.1,
+          "p95": 15,
+          "p99": 25.8,
+          "p999": 57.4
+        },
+        "vusers.session_length": {
+          "min": 4.2,
+          "max": 94.3,
+          "count": 1952,
+          "mean": 10.8,
+          "p50": 8.1,
+          "median": 8.1,
+          "p75": 11.6,
+          "p90": 17.6,
+          "p95": 24.8,
+          "p99": 46.1,
+          "p999": 87.4
+        }
+      }
+    },
+    {
+      "period": "1798648640000",
+      "counters": {
+        "http.codes.200": 2723,
+        "http.responses": 2723,
+        "http.downloaded_bytes": 463182,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 2723,
+        "vusers.failed": 0,
+        "vusers.completed": 2723,
+        "vusers.created_by_name.Ticket Buyers": 2720,
+        "vusers.created": 2720,
+        "http.requests": 2720
+      },
+      "rates": {
+        "http.request_rate": 273
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648640000,
+      "firstHistogramAt": 1798648640000,
+      "lastCounterAt": 1798648649999,
+      "lastHistogramAt": 1798648649997,
+      "firstMetricAt": 1798648640000,
+      "lastMetricAt": 1798648649999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 55,
+          "count": 2723,
+          "mean": 3.6,
+          "p50": 3,
+          "median": 3,
+          "p75": 3,
+          "p90": 5,
+          "p95": 7,
+          "p99": 23.8,
+          "p999": 50.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 55,
+          "count": 2723,
+          "mean": 3.6,
+          "p50": 3,
+          "median": 3,
+          "p75": 3,
+          "p90": 5,
+          "p95": 7,
+          "p99": 23.8,
+          "p999": 50.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 55,
+          "count": 2723,
+          "mean": 3.6,
+          "p50": 3,
+          "median": 3,
+          "p75": 3,
+          "p90": 5,
+          "p95": 7,
+          "p99": 23.8,
+          "p999": 50.9
+        },
+        "vusers.session_length": {
+          "min": 3.3,
+          "max": 86.7,
+          "count": 2723,
+          "mean": 6.8,
+          "p50": 5.2,
+          "median": 5.2,
+          "p75": 6.1,
+          "p90": 8.8,
+          "p95": 13.6,
+          "p99": 43.4,
+          "p999": 80.6
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 55,
+          "count": 2723,
+          "mean": 3.6,
+          "p50": 3,
+          "median": 3,
+          "p75": 3,
+          "p90": 5,
+          "p95": 7,
+          "p99": 23.8,
+          "p999": 50.9
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 55,
+          "count": 2723,
+          "mean": 3.6,
+          "p50": 3,
+          "median": 3,
+          "p75": 3,
+          "p90": 5,
+          "p95": 7,
+          "p99": 23.8,
+          "p999": 50.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 55,
+          "count": 2723,
+          "mean": 3.6,
+          "p50": 3,
+          "median": 3,
+          "p75": 3,
+          "p90": 5,
+          "p95": 7,
+          "p99": 23.8,
+          "p999": 50.9
+        },
+        "vusers.session_length": {
+          "min": 3.3,
+          "max": 86.7,
+          "count": 2723,
+          "mean": 6.8,
+          "p50": 5.2,
+          "median": 5.2,
+          "p75": 6.1,
+          "p90": 8.8,
+          "p95": 13.6,
+          "p99": 43.4,
+          "p999": 80.6
+        }
+      }
+    },
+    {
+      "period": "1798648650000",
+      "counters": {
+        "vusers.created_by_name.Ticket Buyers": 4409,
+        "vusers.created": 4409,
+        "http.requests": 4408,
+        "http.codes.200": 4408,
+        "http.responses": 4408,
+        "http.downloaded_bytes": 749801,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 4408,
+        "vusers.failed": 0,
+        "vusers.completed": 4408
+      },
+      "rates": {
+        "http.request_rate": 442
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648650002,
+      "firstHistogramAt": 1798648650002,
+      "lastCounterAt": 1798648659999,
+      "lastHistogramAt": 1798648659999,
+      "firstMetricAt": 1798648650002,
+      "lastMetricAt": 1798648659999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 47,
+          "count": 4408,
+          "mean": 3.7,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 7.9,
+          "p95": 13.1,
+          "p99": 23.8,
+          "p999": 34.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 47,
+          "count": 4408,
+          "mean": 3.7,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 7.9,
+          "p95": 13.1,
+          "p99": 23.8,
+          "p999": 34.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 47,
+          "count": 4408,
+          "mean": 3.7,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 7.9,
+          "p95": 13.1,
+          "p99": 23.8,
+          "p999": 34.1
+        },
+        "vusers.session_length": {
+          "min": 2.9,
+          "max": 69.8,
+          "count": 4408,
+          "mean": 7.1,
+          "p50": 4.4,
+          "median": 4.4,
+          "p75": 5.5,
+          "p90": 15.3,
+          "p95": 25.3,
+          "p99": 39.3,
+          "p999": 56.3
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 47,
+          "count": 4408,
+          "mean": 3.7,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 7.9,
+          "p95": 13.1,
+          "p99": 23.8,
+          "p999": 34.1
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 47,
+          "count": 4408,
+          "mean": 3.7,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 7.9,
+          "p95": 13.1,
+          "p99": 23.8,
+          "p999": 34.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 47,
+          "count": 4408,
+          "mean": 3.7,
+          "p50": 2,
+          "median": 2,
+          "p75": 3,
+          "p90": 7.9,
+          "p95": 13.1,
+          "p99": 23.8,
+          "p999": 34.1
+        },
+        "vusers.session_length": {
+          "min": 2.9,
+          "max": 69.8,
+          "count": 4408,
+          "mean": 7.1,
+          "p50": 4.4,
+          "median": 4.4,
+          "p75": 5.5,
+          "p90": 15.3,
+          "p95": 25.3,
+          "p99": 39.3,
+          "p999": 56.3
+        }
+      }
+    },
+    {
+      "period": "1798648660000",
+      "counters": {
+        "vusers.created_by_name.Ticket Buyers": 6080,
+        "vusers.created": 6080,
+        "http.requests": 6077,
+        "http.codes.200": 6054,
+        "http.responses": 6054,
+        "http.downloaded_bytes": 1029786,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 6054,
+        "vusers.failed": 0,
+        "vusers.completed": 6054
+      },
+      "rates": {
+        "http.request_rate": 607
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648660000,
+      "firstHistogramAt": 1798648660001,
+      "lastCounterAt": 1798648669999,
+      "lastHistogramAt": 1798648669999,
+      "firstMetricAt": 1798648660000,
+      "lastMetricAt": 1798648669999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 83,
+          "count": 6054,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 10.1,
+          "p95": 18,
+          "p99": 40,
+          "p999": 71.5
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 83,
+          "count": 6054,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 10.1,
+          "p95": 18,
+          "p99": 40,
+          "p999": 71.5
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 83,
+          "count": 6054,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 10.1,
+          "p95": 18,
+          "p99": 40,
+          "p999": 71.5
+        },
+        "vusers.session_length": {
+          "min": 3.1,
+          "max": 143.9,
+          "count": 6054,
+          "mean": 11,
+          "p50": 5.1,
+          "median": 5.1,
+          "p75": 8.9,
+          "p90": 26.3,
+          "p95": 42.5,
+          "p99": 83.9,
+          "p999": 125.2
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 83,
+          "count": 6054,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 10.1,
+          "p95": 18,
+          "p99": 40,
+          "p999": 71.5
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 83,
+          "count": 6054,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 10.1,
+          "p95": 18,
+          "p99": 40,
+          "p999": 71.5
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 83,
+          "count": 6054,
+          "mean": 4.9,
+          "p50": 3,
+          "median": 3,
+          "p75": 4,
+          "p90": 10.1,
+          "p95": 18,
+          "p99": 40,
+          "p999": 71.5
+        },
+        "vusers.session_length": {
+          "min": 3.1,
+          "max": 143.9,
+          "count": 6054,
+          "mean": 11,
+          "p50": 5.1,
+          "median": 5.1,
+          "p75": 8.9,
+          "p90": 26.3,
+          "p95": 42.5,
+          "p99": 83.9,
+          "p999": 125.2
+        }
+      }
+    },
+    {
+      "period": "1798648670000",
+      "counters": {
+        "vusers.created_by_name.Ticket Buyers": 7387,
+        "vusers.created": 7387,
+        "http.requests": 7390,
+        "http.codes.200": 7374,
+        "http.responses": 7374,
+        "http.downloaded_bytes": 1254318,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 7374,
+        "vusers.failed": 0,
+        "vusers.completed": 7374
+      },
+      "rates": {
+        "http.request_rate": 739
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648670001,
+      "firstHistogramAt": 1798648670003,
+      "lastCounterAt": 1798648679999,
+      "lastHistogramAt": 1798648679999,
+      "firstMetricAt": 1798648670001,
+      "lastMetricAt": 1798648679999,
+      "summaries": {
+        "http.response_time": {
+          "min": 0,
+          "max": 170,
+          "count": 7374,
+          "mean": 20.8,
+          "p50": 18,
+          "median": 18,
+          "p75": 26.8,
+          "p90": 37.7,
+          "p95": 47,
+          "p99": 71.5,
+          "p999": 125.2
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 170,
+          "count": 7374,
+          "mean": 20.8,
+          "p50": 18,
+          "median": 18,
+          "p75": 26.8,
+          "p90": 37.7,
+          "p95": 47,
+          "p99": 71.5,
+          "p999": 125.2
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 170,
+          "count": 7374,
+          "mean": 20.8,
+          "p50": 18,
+          "median": 18,
+          "p75": 26.8,
+          "p90": 37.7,
+          "p95": 47,
+          "p99": 71.5,
+          "p999": 125.2
+        },
+        "vusers.session_length": {
+          "min": 7.8,
+          "max": 244.8,
+          "count": 7374,
+          "mean": 55.5,
+          "p50": 47.9,
+          "median": 47.9,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 115.6,
+          "p99": 153,
+          "p999": 194.4
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 0,
+          "max": 170,
+          "count": 7374,
+          "mean": 20.8,
+          "p50": 18,
+          "median": 18,
+          "p75": 26.8,
+          "p90": 37.7,
+          "p95": 47,
+          "p99": 71.5,
+          "p999": 125.2
+        },
+        "http.response_time.2xx": {
+          "min": 0,
+          "max": 170,
+          "count": 7374,
+          "mean": 20.8,
+          "p50": 18,
+          "median": 18,
+          "p75": 26.8,
+          "p90": 37.7,
+          "p95": 47,
+          "p99": 71.5,
+          "p999": 125.2
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 0,
+          "max": 170,
+          "count": 7374,
+          "mean": 20.8,
+          "p50": 18,
+          "median": 18,
+          "p75": 26.8,
+          "p90": 37.7,
+          "p95": 47,
+          "p99": 71.5,
+          "p999": 125.2
+        },
+        "vusers.session_length": {
+          "min": 7.8,
+          "max": 244.8,
+          "count": 7374,
+          "mean": 55.5,
+          "p50": 47.9,
+          "median": 47.9,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 115.6,
+          "p99": 153,
+          "p999": 194.4
+        }
+      }
+    },
+    {
+      "period": "1798648680000",
+      "counters": {
+        "http.codes.200": 8047,
+        "http.responses": 8047,
+        "http.downloaded_bytes": 1368794,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 8047,
+        "vusers.failed": 0,
+        "vusers.completed": 8047,
+        "vusers.created_by_name.Ticket Buyers": 8099,
+        "vusers.created": 8099,
+        "http.requests": 8097
+      },
+      "rates": {
+        "http.request_rate": 812
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648680000,
+      "firstHistogramAt": 1798648680000,
+      "lastCounterAt": 1798648689999,
+      "lastHistogramAt": 1798648689999,
+      "firstMetricAt": 1798648680000,
+      "lastMetricAt": 1798648689999,
+      "summaries": {
+        "http.response_time": {
+          "min": 1,
+          "max": 156,
+          "count": 8047,
+          "mean": 34.8,
+          "p50": 30.9,
+          "median": 30.9,
+          "p75": 45.2,
+          "p90": 59.7,
+          "p95": 73,
+          "p99": 98.5,
+          "p999": 141.2
+        },
+        "http.response_time.2xx": {
+          "min": 1,
+          "max": 156,
+          "count": 8047,
+          "mean": 34.8,
+          "p50": 30.9,
+          "median": 30.9,
+          "p75": 45.2,
+          "p90": 59.7,
+          "p95": 73,
+          "p99": 98.5,
+          "p999": 141.2
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 1,
+          "max": 156,
+          "count": 8047,
+          "mean": 34.8,
+          "p50": 30.9,
+          "median": 30.9,
+          "p75": 45.2,
+          "p90": 59.7,
+          "p95": 73,
+          "p99": 98.5,
+          "p999": 141.2
+        },
+        "vusers.session_length": {
+          "min": 13.5,
+          "max": 246.6,
+          "count": 8047,
+          "mean": 90.9,
+          "p50": 85.6,
+          "median": 85.6,
+          "p75": 111.1,
+          "p90": 133,
+          "p95": 149.9,
+          "p99": 194.4,
+          "p999": 228.2
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 1,
+          "max": 156,
+          "count": 8047,
+          "mean": 34.8,
+          "p50": 30.9,
+          "median": 30.9,
+          "p75": 45.2,
+          "p90": 59.7,
+          "p95": 73,
+          "p99": 98.5,
+          "p999": 141.2
+        },
+        "http.response_time.2xx": {
+          "min": 1,
+          "max": 156,
+          "count": 8047,
+          "mean": 34.8,
+          "p50": 30.9,
+          "median": 30.9,
+          "p75": 45.2,
+          "p90": 59.7,
+          "p95": 73,
+          "p99": 98.5,
+          "p999": 141.2
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 1,
+          "max": 156,
+          "count": 8047,
+          "mean": 34.8,
+          "p50": 30.9,
+          "median": 30.9,
+          "p75": 45.2,
+          "p90": 59.7,
+          "p95": 73,
+          "p99": 98.5,
+          "p999": 141.2
+        },
+        "vusers.session_length": {
+          "min": 13.5,
+          "max": 246.6,
+          "count": 8047,
+          "mean": 90.9,
+          "p50": 85.6,
+          "median": 85.6,
+          "p75": 111.1,
+          "p90": 133,
+          "p95": 149.9,
+          "p99": 194.4,
+          "p999": 228.2
+        }
+      }
+    },
+    {
+      "period": "1798648690000",
+      "counters": {
+        "http.requests": 8639,
+        "vusers.created_by_name.Ticket Buyers": 8637,
+        "vusers.created": 8637,
+        "http.codes.200": 8577,
+        "http.responses": 8577,
+        "http.downloaded_bytes": 1458946,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 8577,
+        "vusers.failed": 0,
+        "vusers.completed": 8577
+      },
+      "rates": {
+        "http.request_rate": 867
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648690000,
+      "firstHistogramAt": 1798648690004,
+      "lastCounterAt": 1798648699998,
+      "lastHistogramAt": 1798648699991,
+      "firstMetricAt": 1798648690000,
+      "lastMetricAt": 1798648699998,
+      "summaries": {
+        "http.response_time": {
+          "min": 5,
+          "max": 206,
+          "count": 8577,
+          "mean": 50.3,
+          "p50": 44.3,
+          "median": 44.3,
+          "p75": 64.7,
+          "p90": 89.1,
+          "p95": 104.6,
+          "p99": 135.7,
+          "p999": 179.5
+        },
+        "http.response_time.2xx": {
+          "min": 5,
+          "max": 206,
+          "count": 8577,
+          "mean": 50.3,
+          "p50": 44.3,
+          "median": 44.3,
+          "p75": 64.7,
+          "p90": 89.1,
+          "p95": 104.6,
+          "p99": 135.7,
+          "p999": 179.5
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 5,
+          "max": 206,
+          "count": 8577,
+          "mean": 50.3,
+          "p50": 44.3,
+          "median": 44.3,
+          "p75": 64.7,
+          "p90": 89.1,
+          "p95": 104.6,
+          "p99": 135.7,
+          "p999": 179.5
+        },
+        "vusers.session_length": {
+          "min": 22.1,
+          "max": 368.6,
+          "count": 8577,
+          "mean": 139.4,
+          "p50": 127.8,
+          "median": 127.8,
+          "p75": 165.7,
+          "p90": 214.9,
+          "p95": 252.2,
+          "p99": 295.9,
+          "p999": 340.4
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 5,
+          "max": 206,
+          "count": 8577,
+          "mean": 50.3,
+          "p50": 44.3,
+          "median": 44.3,
+          "p75": 64.7,
+          "p90": 89.1,
+          "p95": 104.6,
+          "p99": 135.7,
+          "p999": 179.5
+        },
+        "http.response_time.2xx": {
+          "min": 5,
+          "max": 206,
+          "count": 8577,
+          "mean": 50.3,
+          "p50": 44.3,
+          "median": 44.3,
+          "p75": 64.7,
+          "p90": 89.1,
+          "p95": 104.6,
+          "p99": 135.7,
+          "p999": 179.5
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 5,
+          "max": 206,
+          "count": 8577,
+          "mean": 50.3,
+          "p50": 44.3,
+          "median": 44.3,
+          "p75": 64.7,
+          "p90": 89.1,
+          "p95": 104.6,
+          "p99": 135.7,
+          "p999": 179.5
+        },
+        "vusers.session_length": {
+          "min": 22.1,
+          "max": 368.6,
+          "count": 8577,
+          "mean": 139.4,
+          "p50": 127.8,
+          "median": 127.8,
+          "p75": 165.7,
+          "p90": 214.9,
+          "p95": 252.2,
+          "p99": 295.9,
+          "p999": 340.4
+        }
+      }
+    },
+    {
+      "period": "1798648700000",
+      "counters": {
+        "http.codes.200": 4884,
+        "http.responses": 4884,
+        "http.downloaded_bytes": 830770,
+        "plugins.metrics-by-endpoint./api/book.codes.200": 4884,
+        "vusers.failed": 0,
+        "vusers.completed": 4884,
+        "vusers.created_by_name.Ticket Buyers": 4731,
+        "vusers.created": 4731,
+        "http.requests": 4732
+      },
+      "rates": {
+        "http.request_rate": 880
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1798648700000,
+      "firstHistogramAt": 1798648700000,
+      "lastCounterAt": 1798648705661,
+      "lastHistogramAt": 1798648705661,
+      "firstMetricAt": 1798648700000,
+      "lastMetricAt": 1798648705661,
+      "summaries": {
+        "http.response_time": {
+          "min": 1,
+          "max": 269,
+          "count": 4884,
+          "mean": 50.6,
+          "p50": 45.2,
+          "median": 45.2,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 111.1,
+          "p99": 179.5,
+          "p999": 214.9
+        },
+        "http.response_time.2xx": {
+          "min": 1,
+          "max": 269,
+          "count": 4884,
+          "mean": 50.6,
+          "p50": 45.2,
+          "median": 45.2,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 111.1,
+          "p99": 179.5,
+          "p999": 214.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 1,
+          "max": 269,
+          "count": 4884,
+          "mean": 50.6,
+          "p50": 45.2,
+          "median": 45.2,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 111.1,
+          "p99": 179.5,
+          "p999": 214.9
+        },
+        "vusers.session_length": {
+          "min": 8,
+          "max": 490.3,
+          "count": 4884,
+          "mean": 136.6,
+          "p50": 127.8,
+          "median": 127.8,
+          "p75": 172.5,
+          "p90": 228.2,
+          "p95": 262.5,
+          "p99": 368.8,
+          "p999": 450.4
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 1,
+          "max": 269,
+          "count": 4884,
+          "mean": 50.6,
+          "p50": 45.2,
+          "median": 45.2,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 111.1,
+          "p99": 179.5,
+          "p999": 214.9
+        },
+        "http.response_time.2xx": {
+          "min": 1,
+          "max": 269,
+          "count": 4884,
+          "mean": 50.6,
+          "p50": 45.2,
+          "median": 45.2,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 111.1,
+          "p99": 179.5,
+          "p999": 214.9
+        },
+        "plugins.metrics-by-endpoint.response_time./api/book": {
+          "min": 1,
+          "max": 269,
+          "count": 4884,
+          "mean": 50.6,
+          "p50": 45.2,
+          "median": 45.2,
+          "p75": 67.4,
+          "p90": 92.8,
+          "p95": 111.1,
+          "p99": 179.5,
+          "p999": 214.9
+        },
+        "vusers.session_length": {
+          "min": 8,
+          "max": 490.3,
+          "count": 4884,
+          "mean": 136.6,
+          "p50": 127.8,
+          "median": 127.8,
+          "p75": 172.5,
+          "p90": 228.2,
+          "p95": 262.5,
+          "p99": 368.8,
+          "p999": 450.4
+        }
+      }
+    }
+  ]
+}

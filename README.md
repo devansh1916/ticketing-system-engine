@@ -3,12 +3,14 @@
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)
 ![Artillery](https://img.shields.io/badge/Artillery.io-2A2147?style=for-the-badge&logo=artillery&logoColor=white)
+![k6](https://img.shields.io/badge/k6-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 
 A high-throughput backend API engineered to process event ticket reservations under sudden traffic spikes with a strict guarantee of **zero double-bookings**.
 
-This project documents an iterative systems-engineering journey—starting with database-level pessimistic locking in PostgreSQL, benchmarking its exact breaking point, and re-architecting the booking hot path with **Redis** to eliminate database lock contention.
+This project documents an iterative systems-engineering journey—starting with database-level pessimistic locking in PostgreSQL, benchmarking its exact breaking point, re-architecting the booking hot path with **Redis**, and scaling horizontally across multiple stateless API replicas behind **Nginx**.
 
 ---
 
@@ -20,20 +22,25 @@ In high-concurrency ticketing, naive application-level checks (`SELECT` then `UP
 * **Mechanism:** Wrapped seat selection and reservation in an ACID transaction using `SELECT ... FOR UPDATE SKIP LOCKED`.
 * **Result:** 100% concurrency-safe (`0` double-bookings), but hit a hard **~185 RPS ceiling** on local hardware due to connection pool limits, row-lock contention, and synchronous disk I/O (`fsync`).
 
-### Phase 2: Redis Atomic Seat Dispensing (Current)
+### Phase 2: Redis Atomic Seat Dispensing
 * **Mechanism:** Moved the "Best Available" booking hot path completely into RAM using a **Redis List** (`event:<id>:seats`):
   1. **Startup Preload:** Available seats are fetched from PostgreSQL in order (`ORDER BY id ASC`) and batch-loaded into Redis via `RPUSH` (in chunks of 5,000).
   2. **Atomic Dispensing:** `/api/book` executes `LPOP`—an $O(1)$ atomic operation processed on Redis's single-threaded event loop, making double-bookings impossible with zero lock contention.
   3. **Temporary Holds:** Claimed seats are stored as hold keys (`hold:<eventId>:<seatId>`) with a native 10-minute TTL (`EX: 600`).
 * **Design Trade-off:** A Redis List is optimized for ordered "Best Available" auto-assignment ($O(1)$ pop, minimal memory overhead). For an interactive stadium seat map requiring random access to specific seats, the data structure would pivot to a Redis Set (`SREM`) or per-seat String locks (`SET ... NX EX`).
 
+### Phase 2.5: Horizontal Scaling, Nginx & Distributed Startup Lock (Current)
+* **Multi-Core Parallelism:** Scaled the stateless Node.js API service to **4 replicas** (`deploy.replicas: 4`) so each container utilizes its own CPU core and event loop.
+* **Nginx Reverse Proxy & Load Balancing:** Placed Nginx (`nginx:alpine`) in front of the API cluster with `worker_processes auto;` and persistent upstream connections (`keepalive 64`). Docker's internal DNS resolves `api:3000` to all 4 replica IPs, allowing Nginx to distribute requests round-robin.
+* **Distributed Startup Lock:** Implemented an atomic Redis lock (`SET preload:lock:<eventId> 'locked' NX EX 30`) inside `preloadSeats`. When all 4 replicas boot simultaneously, exactly one wins the lock and preloads the 50,000 seats while the other three skip immediately—preventing duplicate or corrupted inventory.
+
 ---
 
 ## Benchmarks & Load Testing
 
-All tests were executed using **Artillery** against the containerized stack on local hardware to measure relative architectural gains and pinpoint system bottlenecks.
+All tests were executed against the containerized stack on local hardware to measure relative architectural gains and pinpoint system bottlenecks at each stage.
 
-### 1. Apples-to-Apples Comparison (`load_test.yml` — 7,450 requests, ramping to 250 RPS)
+### 1. Phase 1 vs. Phase 2 (`load_test.yml` — 7,450 requests, ramping to 250 RPS)
 
 | Metric | Phase 1: PostgreSQL | Phase 2: Redis `LPOP` | Improvement |
 | :--- | :--- | :--- | :--- |
@@ -45,22 +52,34 @@ All tests were executed using **Artillery** against the containerized stack on l
 | **Peak-Load p99** (232 vs. 247 RPS) | 4,065.2 ms | **133.0 ms** | **30.5x faster** |
 | **Post-Test Queue Backlog** | 867 requests (~4.4s) | **0 requests** | **Eliminated** |
 
-### 2. Phase 2 Ceiling Search (`load_test_ceiling.yml` — 50,000 seats, ramping 200 → 1,200 RPS)
-
-Pushing past 250 RPS exposed an important infrastructure bottleneck before the application itself saturated:
+### 2. Phase 2 Ceiling Search (Single API Replica — 50,000 seats, ramping 200 → 1,200 RPS)
 * **Host-to-Container Bottleneck (~267 RPS):** Running Artillery from the Windows host against `127.0.0.1:3000` saturated Docker Desktop's Windows-to-WSL2 TCP port-forwarding proxy and exhausted Windows ephemeral ports (`ECONNREFUSED`, `ECONNRESET`, `EADDRINUSE`).
 * **Container-to-Container Ceiling (~500–560 RPS):** Moving Artillery into a Docker container on the same internal Linux bridge network eliminated all connection errors:
   * **At 230 RPS:** `3.0 ms` p50 / `48.9 ms` p99 (where Phase 1 collapsed to `>4,000 ms` p99).
   * **At 387 RPS:** `3.0 ms` p50 / `314.2 ms` p99 with `0` failed requests.
-  * **True Local Ceiling:** **~500–560 RPS** (~3x Phase 1), bounded by single-core Node.js/Express CPU saturation and shared local VM resources rather than Redis.
+  * **Single-Node Ceiling:** **~500–560 RPS** (~3x Phase 1), bounded by single-core Node.js/Express CPU saturation (`12,855` `ERR_SOCKET_TIMEOUT` failures above 560 RPS).
 
-*Note: Benchmarks reflect a single Node.js container on shared local hardware. Horizontally scaling API instances behind a load balancer on dedicated Linux nodes scales throughput linearly while Redis preserves global atomicity.*
+### 3. Phase 2.5 Horizontal Scaling & Load-Generator Ceiling (4 API Replicas + Nginx)
+
+| Phase | Architecture & Load Generator | Sustained / Peak RPS | Median (p50) | Tail Latency | Bottleneck |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Phase 1** | 1 API + PostgreSQL (`FOR UPDATE`) | ~185 RPS | 2,143.5 ms *(at 232 RPS)* | 4,065.2 ms *(p99)* | DB pool & disk `fsync` |
+| **Phase 2** | 1 API + Redis `LPOP` (Artillery) | ~500–560 RPS | 3.0 ms *(at 387 RPS)* | 314.2 ms *(p99)* | Single-core Node.js CPU |
+| **Phase 2.5a** | 4 APIs + Nginx + Redis (Artillery) | **~880 RPS** | **19.1 ms** *(agg)* | **115.6 ms *(p99)*** | Artillery (Node.js) CPU |
+| **Phase 2.5b** | 4 APIs + Nginx + Redis (k6 — 1.5k cap) | **1,500 RPS** *(0 drops)* | **2.07 ms** | **13.13 ms *(p95)*** | None (healthy headroom) |
+| **Phase 2.5c** | **4 APIs + Nginx + Redis (k6 — 4k ramp)** | **2,232 avg / ~3,000+ peak** | **15.53 ms** | **221.94 ms *(p95)*** | **Host CPU (3,359 dropped)** |
+
+**Key Takeaways:**
+* **Eliminating the Node.js Bottleneck:** On the exact same Artillery script (`44,250` requests), scaling from 1 to 4 replicas dropped failures from `12,855` to **`0`** (`100% 200 OK`), cut aggregate `p50` by **51x** (`982.6 ms` → `19.1 ms`), and cut `p99` by **60x** (`6,976.1 ms` → `115.6 ms`).
+* **Identifying the Load-Generator Ceiling:** Artillery's single-threaded Node.js runtime saturated at ~880 RPS (`127.8 ms` client session length vs. `44.3 ms` API response). Switching to **k6** (Go-based) immediately unlocked **1,500 RPS** at **`2.07 ms` median** (`44,737 / 44,738` `200 OK`, using only `62` VUs).
+* **Local Hardware Ceiling (>12x Phase 1):** Pushing k6 toward 4,000 RPS achieved **2,232 avg / ~3,000+ peak RPS** with **99.92% success** (`42,531 / 42,565`) before host CPU saturation caused `3,359` dropped iterations.
+* **Zero Double-Bookings Verified:** Post-test `LLEN event:1:seats` checks confirmed exact inventory parity (`50,000 - 200 OK count`) across all 4 independent API replicas.
 
 ---
 
 ## Getting Started
 
-The entire stack (Node.js API + PostgreSQL + Redis) is containerized with health-checked startup dependencies.
+The entire stack (Nginx + 4 Node.js API replicas + PostgreSQL + Redis) is containerized with health-checked startup dependencies.
 
 ### Prerequisites
 * Docker & Docker Compose
@@ -70,47 +89,66 @@ The entire stack (Node.js API + PostgreSQL + Redis) is containerized with health
    ```bash
    git clone [https://github.com/YourUsername/ticketing-system-engine.git](https://github.com/YourUsername/ticketing-system-engine.git)
    cd ticketing-system-engine
+   ```
 
 2. **Boot the Architecture:**
    ```bash
    docker compose up -d --build
+   ```
 
-4. **Reset the Database(if needed):**
+3. **Reset the Database & Redis (if needed):**
    ```bash
    docker compose down -v && docker compose up -d --build
+   ```
 
-##  API Reference
+---
+
+## API Reference
+
+**Endpoint:** `POST /api/book`
+
 1. **Request Body:**
-   ```JSON
+   ```json
    {
-   "userId": 99,
-   "eventId": 1
+     "userID": 99,
+     "eventID": 1
    }
+   ```
 
-2. **Success Response:**
-   ```JSON
-   {  
-   "message": "Ticket is in cart! (Through Redis)",
-   "seat": "Row A, Seat 1",
-   "status": "Held",
-   "expiresAt": "Sat, 11:26 PM",
-   "instructions": "You have 10 minutes to complete payment"
-   }
-
-3. **Failure Response:**
-   ```JSON
+2. **Success Response (`200 OK`):**
+   ```json
    {
-   "error": "Sorry, no seats are currently available!"
+     "message": "Ticket is in cart! (Through Redis)",
+     "seat": "Row A, Seat 1",
+     "status": "Held",
+     "expiresAt": "Sat, 11:26 PM",
+     "instructions": "You have 10 minutes to complete payment"
    }
+   ```
 
-### Running the Stress Tests
-1. **Standard Benchmark**
-   ```bash
-   npx artillery run --output test2_redis.json load_test.yml
+3. **Failure Response (`409 Conflict` / Sold Out):**
+   ```json
+   {
+     "error": "Sorry, no seats are currently available!"
+   }
+   ```
 
-2. **Ceiling Test**
-   ```bash
-   docker run --rm --network ticketingsystem_default -v "${PWD}:/scripts" artilleryio/artillery:latest run --output /scripts/test2_linux_ceiling.json /scripts/load_test_ceiling.yml
-  
+---
 
+## Running the Stress Tests
 
+Reset Redis inventory between full-scale runs so the startup lock reloads all 50,000 seats:
+```powershell
+docker exec -it ticketing_redis redis-cli FLUSHALL
+docker compose restart api
+```
+
+1. **Artillery Ceiling Test (Container-to-Container via Nginx):**
+   ```powershell
+   docker run --rm --network ticketingsystem_default -v "${PWD}:/scripts" artilleryio/artillery:latest run --output /scripts/test3.json /scripts/load_test_ceiling.yml
+   ```
+
+2. **k6 High-Concurrency Test (Container-to-Container via Nginx):**
+   ```powershell
+   docker run --rm --network ticketingsystem_default -v "${PWD}:/scripts" grafana/k6:latest run /scripts/k6_load_test.js
+   ```

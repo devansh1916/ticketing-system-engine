@@ -1,5 +1,5 @@
 config:
-  target: "http://localhost:3000"
+  target: "http://nginx:80"
   phases:
     - duration: 5
       arrivalRate: 10

@@ -14,28 +14,44 @@ app.get('/check',(req,res) => {
 })
 async function preloadSeats(eventId) {
   const listKey = `event:${eventId}:seats`;
+  const lockKey = `preload:lock:${eventId}`;
 
+  const acquired = await db.redisClient.set(lockKey, 'locked', {
+    NX: true,
+    EX: 30, 
+  });
 
-  const { rows } = await db.pool.query(
-    `SELECT id, row_letter, seat_number
-     FROM seats
-     WHERE event_id = $1 AND status = 'AVAILABLE'
-     ORDER BY id ASC`,
-    [eventId]
-  );
-
-  if (rows.length === 0) {
-    console.log(`No available seats to preload for event ${eventId}`);
+  if (!acquired) {
+    console.log(`Another replica is already preloading event ${eventId}. Skipping.`);
     return;
   }
 
-    await db.redisClient.del(listKey);
-    const chunkSize = 5000;
-    for (let i = 0; i < rows.length; i += chunkSize) {
-        const chunk = rows.slice(i, i + chunkSize).map((seat) => JSON.stringify(seat));
-        await db.redisClient.rPush(listKey, chunk);
+  try {
+    const { rows } = await db.pool.query(
+        `SELECT id, row_letter, seat_number
+        FROM seats
+        WHERE event_id = $1 AND status = 'AVAILABLE'
+        ORDER BY id ASC`,
+        [eventId]
+    );
+
+    if (rows.length === 0) {
+        console.log(`No available seats to preload for event ${eventId}`);
+        return;
     }
-    console.log(`Preloaded ${rows.length} seats into Redis (${listKey})`);
+
+        await db.redisClient.del(listKey);
+        const chunkSize = 5000;
+        for (let i = 0; i < rows.length; i += chunkSize) {
+            const chunk = rows.slice(i, i + chunkSize).map((seat) => JSON.stringify(seat));
+            await db.redisClient.rPush(listKey, chunk);
+        }
+        console.log(`Preloaded ${rows.length} seats into Redis (${listKey})`);
+
+    } catch (err) {
+        await db.redisClient.del(lockKey);
+        throw err;
+  }
 }
 
 await preloadSeats(1);

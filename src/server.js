@@ -58,26 +58,10 @@ await preloadSeats(1);
 
 app.post('/api/book',async (req,res) => {
     const {userID , eventID} =req.body;
+    if (!userID || !eventID) {
+        return res.status(400).json({ error: 'userID and eventID are required' });
+    }
     const listKey = `event:${eventID}:seats`;
-    //const cacheKey = `seat:${eventID}:${userID}`
-
-
-    //Redis Check
-    // try {
-    //     const cacheSeat = await db.redisClient.hGetAll(cacheKey)
-    //     if(cacheSeat && Object.keys(cacheSeat).length > 0) {
-    //         const seat = cacheSeat;
-    //         console.log("CACHE HIT!")
-    //         return res.json({
-    //             message: "Ticket is in cart! (Through Redis)",
-    //             seat: cacheSeat,
-    //             instructions:`You have ${10} minutes to complete payment`
-    //         });
-    //     }
-    // }
-    // catch (e) {
-    //     console.log("Unexpected Redis Error",e)
-    // }
     try {
         const rawSeat = await db.redisClient.lPop(listKey);
         if (!rawSeat) {
@@ -85,26 +69,42 @@ app.post('/api/book',async (req,res) => {
         }
         const seat = JSON.parse(rawSeat);
         const holdDuration = 10; // minutes
-        const expire_time = new Date(Date.now() + holdDuration * 60000);
+        const expire_time = Date.now() + holdDuration * 60000;
 
         const holdKey = `hold:${eventID}:${seat.id}`;
-        await db.redisClient.set(
-            holdKey,
-            JSON.stringify({ userID, seatId: seat.id, expiresAt: expire_time.toISOString() }),
-            { EX: holdDuration * 60 }
-        );
-        // await db.redisClient.hSet(cacheKey, {...finalSeat,expire_time : finalSeat.expire_time.toISOString()})
-        // await db.redisClient.expire(cacheKey, 600);
+        await db.redisClient
+      .multi()
+      .set(holdKey, JSON.stringify({ userId: String(userID), rawSeat }), { EX: 600 })
+      .zAdd(`event:${eventID}:holds`, {
+        score: expire_time,
+        value: rawSeat, 
+      })
+      .xAdd(
+        'booking_events',
+        '*',
+        {
+          eventId: String(eventID),
+          seatId: String(seat.id),
+          userId: String(userID),
+          status: 'HELD',
+          expiresAt: new Date(expire_time).toISOString(),
+        },
+        {
+          TRIM: {
+            strategy: 'MAXLEN',
+            strategyModifier: '~',
+            threshold: 100000,
+          },
+        }
+      )
+      .exec();
+
         return res.json({
-            message: 'Ticket is in cart! (Through Redis)',
+            message: 'Ticket is in cart! ',
+            seatId: seat.id,
             seat: `Row ${seat.row_letter}, Seat ${seat.seat_number}`,
             status: 'Held',
-            expiresAt: expire_time.toLocaleString(undefined, {
-                weekday: 'short',
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true,
-            }),
+            expiresAt: new Date(expire_time).toISOString(),
             instructions: `You have ${holdDuration} minutes to complete payment`,
         });
 
@@ -115,35 +115,63 @@ app.post('/api/book',async (req,res) => {
 
 })
 
+app.post('/api/confirm', async (req, res) => {
+  const { userID, eventID, seatId } = req.body;
+
+  if (!userID || !eventID || !seatId) {
+    return res.status(400).json({ error: 'userID, eventID, and seatId are required' });
+  }
+
+  try {
+    const holdKey = `hold:${eventID}:${seatId}`;
+    const holdRaw = await db.redisClient.get(holdKey);
+
+    if (!holdRaw) {
+      return res.status(409).json({ error: 'Hold expired or does not exist.' });
+    }
+
+    const hold = JSON.parse(holdRaw);
+    if (hold.userId !== String(userID)) {
+      return res.status(403).json({ error: 'You do not hold this seat.' });
+    }
+
+    await db.redisClient
+      .multi()
+      .del(holdKey)
+      .zRem(`event:${eventID}:holds`, hold.rawSeat)
+      .xAdd(
+        'booking_events',
+        '*',
+        {
+          eventId: String(eventID),
+          seatId: String(seatId),
+          userId: String(userID),
+          status: 'BOOKED',
+          expiresAt: '',
+        },
+        {
+          TRIM: {
+            strategy: 'MAXLEN',
+            strategyModifier: '~',
+            threshold: 100000,
+          },
+        }
+      )
+      .exec();
+
+    return res.status(200).json({
+      message: 'Booking confirmed!',
+      seatId,
+      status: 'BOOKED',
+    });
+  } catch (err) {
+    console.error('Confirm error:', err);
+    return res.status(500).json({ error: 'Internal server error during confirmation.' });
+  }
+});
+
 const PORT = process.env.API_PORT || 3000;
 
-// process.on('SIGINT', async () => {
-//     console.log("Stopping server...");
-
-//     await redisClient.quit(); 
-    
-//     process.exit(0);
-// });
-
-// setInterval(async () => {
-//     try {
-//         const releaseQuery = `
-//             UPDATE seats 
-//             SET status = 'AVAILABLE', holder_id = NULL, expire_time = NULL 
-//             WHERE status = 'HELD' AND expire_time <= NOW()
-//             RETURNING id, row_letter, seat_number;
-//         `;
-        
-//         const { rows } = await db.pool.query(releaseQuery);
-        
-//         if (rows.length > 0) {
-//             console.log(` Released ${rows.length} expired seats back to the public pool.`);
-//             rows.forEach(seat => console.log(`   - Freed up Row ${seat.row_letter}, Seat ${seat.seat_number}`));
-//         }
-//     } catch (error) {
-//         console.error("Unkown Release Error", error);
-//     }
-// }, 60000);
 app.listen(PORT, () => {
     console.log(`Listening on http://localhost:${PORT}`);
 });

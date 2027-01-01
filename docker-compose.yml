@@ -46,7 +46,21 @@ services:
        redis:
         condition: service_healthy
       restart: on-failure
-      
+    worker:
+      build: .
+      command: ["node", "src/worker.js"]
+      depends_on:
+        postgres:
+          condition: service_healthy
+        redis:
+          condition: service_started
+      environment:
+        - REDIS_URL=redis://redis:6379
+        - DB_USER=${DB_USER:-postgres}
+        - DB_HOST=postgres
+        - DB_NAME=${DB_NAME:-ticketing}
+        - DB_PASSWORD=${DB_PASSWORD:-postgres}
+        - DB_PORT=5432
     nginx:
         image: nginx:alpine
         container_name: ticketing_nginx
